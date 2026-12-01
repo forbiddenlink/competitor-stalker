@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.6](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.5...v1.3.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **dossier:** give failed scans a plain reason and next step, enlarge form tap targets ([#140](https://github.com/forbiddenlink/competitor-stalker/issues/140)) ([0fdc91a](https://github.com/forbiddenlink/competitor-stalker/commit/0fdc91a15df624af43cb1d2d604916794036578d))
+* **dossier:** report scan outcome instead of silent success ([#138](https://github.com/forbiddenlink/competitor-stalker/issues/138)) ([cf2f81c](https://github.com/forbiddenlink/competitor-stalker/commit/cf2f81c8328d5a051e1e355803f2ad98fc32ebb2))
+
 ## [1.3.5](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.4...v1.3.5) (2026-11-28)
 
 
