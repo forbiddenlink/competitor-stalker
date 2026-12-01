@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { X, Scan, Loader2, AlertCircle, CheckCircle } from 'lucide-react';
 import { Button } from '../../common/Button';
 import { Input } from '../../common/Input';
+import { describeScan } from '../../../utils/scanSummary';
 import { useScraper, type CompetitorPageData } from '../../../hooks/useScraper';
 import { isValidUrl } from '../../../utils/validation';
 import type { Competitor, ThreatLevel } from '../../../types';
@@ -317,17 +318,23 @@ export const CompetitorForm: React.FC<CompetitorFormProps> = ({
                             </div>
                         )}
                         {scrapeError && (
-                            <div className="flex items-center gap-1.5 mt-2 text-xs text-[var(--accent-danger)]">
+                            <div role="alert" className="flex items-center gap-1.5 mt-2 text-xs text-[var(--accent-danger)]">
                                 <AlertCircle size={12} />
-                                {scrapeError}
+                                {`Scan failed: ${scrapeError}`}
                             </div>
                         )}
-                        {scrapedData && !scrapeError && (
-                            <div className="flex items-center gap-1.5 mt-2 text-xs text-[var(--accent-success)]">
-                                <CheckCircle size={12} />
-                                Data extracted successfully
-                            </div>
-                        )}
+                        {scrapedData && !scrapeError && (() => {
+                            const { found, message } = describeScan(scrapedData);
+                            return (
+                                <div
+                                    role="status"
+                                    className={`flex items-start gap-1.5 mt-2 text-xs ${found > 0 ? 'text-[var(--accent-success)]' : 'text-[var(--text-muted)]'}`}
+                                >
+                                    {found > 0 ? <CheckCircle size={12} className="mt-0.5 shrink-0" /> : <AlertCircle size={12} className="mt-0.5 shrink-0" />}
+                                    {message}
+                                </div>
+                            );
+                        })()}
                     </div>
 
                     <div>

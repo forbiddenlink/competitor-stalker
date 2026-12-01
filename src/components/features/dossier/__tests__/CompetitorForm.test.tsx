@@ -287,7 +287,7 @@ describe('CompetitorForm', () => {
     const record = { ...mockCompetitor, sources: [{ id: 'source', url: 'https://example.com', label: 'Evidence', addedAt: '2026-10-08' }], strengths: ['Reliability'] };
     render(<CompetitorForm competitor={record} onSave={onSave} onCancel={() => {}} />);
     await userEvent.click(screen.getByRole('button', { name: 'Scan' }));
-    await screen.findByText('Data extracted successfully');
+    await screen.findByText('Scan found 4 items.');
     await userEvent.click(screen.getByRole('button', { name: /save changes/i }));
     expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ sources: record.sources, strengths: record.strengths, socialHandles: { twitter: 'audit_handle', linkedin: 'https://linkedin.com/company/audit' } }));
     vi.unstubAllGlobals();
