@@ -57,7 +57,9 @@ export function useScraper(): UseScraper {
             })
             if (!response.ok) {
                 const errorData = await response.json().catch(() => ({}))
-                throw new Error(typeof errorData.error === 'string' ? errorData.error : `Page extraction unavailable (${response.status})`)
+                if (response.status === 429) throw new Error('Too many scans in a short time. Wait a minute and try again, or enter details manually.')
+                const reason = typeof errorData.error === 'string' ? errorData.error : `Page extraction unavailable (${response.status})`
+                throw new Error(`${reason.replace(/[.\s]+$/, '')}. Check the address, or enter details manually.`)
             }
             const result: unknown = await response.json()
             if (!validResult(result)) throw new Error('Page extraction returned invalid data. Try again or enter details manually.')
@@ -65,7 +67,7 @@ export function useScraper(): UseScraper {
             setData(result)
             return result
         } catch (err) {
-            if (revision === request.current.revision) setError(controller.signal.aborted ? 'Page extraction timed out. Try again or enter details manually.' : err instanceof Error ? err.message : 'Failed to scrape page')
+            if (revision === request.current.revision) setError(controller.signal.aborted ? 'Page extraction timed out. Try again or enter details manually.' : err instanceof TypeError ? 'Could not reach the scanner or the site. Check your connection, or enter details manually.' : err instanceof Error ? err.message : 'Failed to scrape page')
             return null
         } finally {
             clearTimeout(timeout)

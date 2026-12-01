@@ -34,4 +34,29 @@ describe('CompetitorForm scan outcome', () => {
         await scan({ error: 'Target returned an error' }, 502);
         expect(await screen.findByRole('alert')).toHaveTextContent(/scan failed.*target returned an error/i);
     });
+
+    it('says plainly when rate limited, with a next step', async () => {
+        await scan({ error: 'Too many requests' }, 429);
+        const alert = await screen.findByRole('alert');
+        expect(alert).toHaveTextContent(/too many scans/i);
+        expect(alert).toHaveTextContent(/wait a minute|enter details manually/i);
+    });
+
+    it('says the site could not be reached, with a next step, on network failure', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+        render(<CompetitorForm onSave={vi.fn()} onCancel={vi.fn()} />);
+        await userEvent.type(screen.getByPlaceholderText('https://example.com'), 'example.com');
+        await userEvent.click(screen.getByRole('button', { name: /^scan$/i }));
+        const alert = await screen.findByRole('alert');
+        expect(alert).toHaveTextContent(/could not reach/i);
+        expect(alert).toHaveTextContent(/enter details manually/i);
+    });
+
+    it('shows a scanning state while the request is in flight', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => {})));
+        render(<CompetitorForm onSave={vi.fn()} onCancel={vi.fn()} />);
+        await userEvent.type(screen.getByPlaceholderText('https://example.com'), 'example.com');
+        await userEvent.click(screen.getByRole('button', { name: /^scan$/i }));
+        expect(await screen.findByRole('button', { name: /scanning/i })).toBeDisabled();
+    });
 });

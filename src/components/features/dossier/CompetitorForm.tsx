@@ -100,7 +100,7 @@ const ScrapedIntelSection: React.FC<{ data: CompetitorPageData }> = ({ data }) =
                                         href={data.socialLinks.twitter}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-[var(--accent-brand)] hover:underline"
+                                        className="inline-flex items-center min-h-11 px-1 text-[var(--accent-brand)] hover:underline"
                                     >
                                         Twitter/X
                                     </a>
@@ -110,7 +110,7 @@ const ScrapedIntelSection: React.FC<{ data: CompetitorPageData }> = ({ data }) =
                                         href={data.socialLinks.linkedin}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-[var(--accent-brand)] hover:underline"
+                                        className="inline-flex items-center min-h-11 px-1 text-[var(--accent-brand)] hover:underline"
                                     >
                                         LinkedIn
                                     </a>
@@ -120,7 +120,7 @@ const ScrapedIntelSection: React.FC<{ data: CompetitorPageData }> = ({ data }) =
                                         href={data.socialLinks.github}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-[var(--accent-brand)] hover:underline"
+                                        className="inline-flex items-center min-h-11 px-1 text-[var(--accent-brand)] hover:underline"
                                     >
                                         GitHub
                                     </a>
@@ -130,7 +130,7 @@ const ScrapedIntelSection: React.FC<{ data: CompetitorPageData }> = ({ data }) =
                                         href={data.socialLinks.youtube}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-[var(--accent-brand)] hover:underline"
+                                        className="inline-flex items-center min-h-11 px-1 text-[var(--accent-brand)] hover:underline"
                                     >
                                         YouTube
                                     </a>
@@ -267,7 +267,7 @@ export const CompetitorForm: React.FC<CompetitorFormProps> = ({
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors"
+                        className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors"
                         aria-label="Close"
                     >
                         <X size={18} />
