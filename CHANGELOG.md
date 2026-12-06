@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.7](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.6...v1.3.7) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** raise cross-spawn and tar floors for GHSA-ghv9-86vm-4v8m and tar 8 advisories ([#141](https://github.com/forbiddenlink/competitor-stalker/issues/141)) ([e248c54](https://github.com/forbiddenlink/competitor-stalker/commit/e248c548e6f037c8e167a653f449bb59d119bd8e))
+
 ## [1.3.6](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.5...v1.3.6) (2026-12-01)
 
 
