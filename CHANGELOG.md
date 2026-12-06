@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.8](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.7...v1.3.8) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** raise cross-spawn floor to 7.1.1 for GHSA-w3gc-668g-rf8f ([#143](https://github.com/forbiddenlink/competitor-stalker/issues/143)) ([9e998d9](https://github.com/forbiddenlink/competitor-stalker/commit/9e998d92245687e76533ee892230fc44cb18060e))
+
 ## [1.3.7](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.6...v1.3.7) (2026-12-06)
 
 
