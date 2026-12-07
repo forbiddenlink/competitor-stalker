@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.9](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.8...v1.3.9) (2026-12-07)
+
+
+### Bug Fixes
+
+* **release:** request workflows permission on the release app token ([#145](https://github.com/forbiddenlink/competitor-stalker/issues/145)) ([93833e8](https://github.com/forbiddenlink/competitor-stalker/commit/93833e8279113185812231e68f981b1ab020b49e))
+
 ## [1.3.8](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.7...v1.3.8) (2026-12-06)
 
 
