@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.10](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.9...v1.3.10) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** raise minimatch override floor to 11.0.10 ([#147](https://github.com/forbiddenlink/competitor-stalker/issues/147)) ([5f4d8cc](https://github.com/forbiddenlink/competitor-stalker/commit/5f4d8cc5cc1e0d014667ad424ff166624305a64a))
+
 ## [1.3.9](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.8...v1.3.9) (2026-12-07)
 
 
