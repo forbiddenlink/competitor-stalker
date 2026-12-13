@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.11](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.10...v1.3.11) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** upgrade @vercel/node to clear glob advisory ([#149](https://github.com/forbiddenlink/competitor-stalker/issues/149)) ([b31f801](https://github.com/forbiddenlink/competitor-stalker/commit/b31f80132aa8598d464820b73e68c1c80b3ce175))
+
 ## [1.3.10](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.9...v1.3.10) (2026-12-08)
 
 
