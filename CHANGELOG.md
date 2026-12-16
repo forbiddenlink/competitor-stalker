@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.12](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.11...v1.3.12) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** patch vite and semver advisories ([#151](https://github.com/forbiddenlink/competitor-stalker/issues/151)) ([ef59c60](https://github.com/forbiddenlink/competitor-stalker/commit/ef59c608b40ea023ed03a9111d930ab947e7f83f))
+
 ## [1.3.11](https://github.com/forbiddenlink/competitor-stalker/compare/v1.3.10...v1.3.11) (2026-12-13)
 
 
